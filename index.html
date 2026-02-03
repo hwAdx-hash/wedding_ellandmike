@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&family=Island+Moments&display=swap" rel="stylesheet">
+    <style>
+        .love-icon {
+            width: 26px;
+            height: 26px;
+            border: 2px solid white;
+            transform: rotate(45deg);
+            position: relative;
+            transition: all .3s ease;
+        }
+
+        .love-icon::before,
+        .love-icon::after {
+            content: '';
+            position: absolute;
+            width: 26px;
+            height: 26px;
+            border: 2px solid white;
+            border-radius: 50%;
+            top: -13px;
+            left: 0;
+            transition: all .3s ease;
+        }
+
+        .love-icon::after {
+            left: -13px;
+            top: 0;
+        }
+
+        /* LOVE AKTIF */
+        .love-active {
+            background-color: #C8A45D;
+            border-color: #C8A45D;
+        }
+
+        .love-active::before,
+        .love-active::after {
+            background-color: #C8A45D;
+            border-color: #C8A45D;
+        }
+
+        ::-webkit-scrollbar {
+            display: none;
+        }
+
+        html {
+            scrollbar-width: none;
+        }
+
+        body {
+            -ms-overflow-style: none;
+        }
+    </style>
+
+</head>
+<body class="bg-[#062120]">
+    <!-- ========================== OPENING SCREEN =================================== -->
+    <div id="openingScreen" class="fixed inset-0 z-[9999] bg-black transition-transform duration-1000 ease-in-out">
+        <section class="relative w-full h-screen overflow-hidden">
+            <img src="asset/hero.jpg" class="absolute inset-0 w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black/50"></div>
+            <div class="relative z-10 h-full flex items-center justify-center px-4 text-white">
+                <div id="landingText" class="opacity-0 scale-75 transition-all duration-1000 ease-out bg-[#062120]/80 w-full max-w-[340px] text-center py-8 px-6">
+                    <p class="text-[15px] tracking-widest mb-4">
+                        THE WEDDING OF
+                    </p>
+                    
+                    <div class="relative mb-4">
+                        <img src="asset/hero_card.jpg" class="w-[290px] grayscale aspect-square object-cover">
+                        <h2 class="absolute bottom-0 left-1/2 -translate-x-1/2 font-island text-5xl text-white whitespace-nowrap">
+                            Mike & El
+                        </h2>
+                    </div>
+                    <p class="text-[11px] tracking-widest mb-2 mt-5">
+                        30 · MARET · 2026
+                    </p>
+                    <button id="openInvitation"
+                        class="px-3 border border-white py-2 text-xs tracking-widest
+                        hover:bg-white hover:text-black transition">
+                        OPEN INVITATION
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ========================== OVERLAY KIRI (UNTUK DEKSTOP) =================================== -->
+    <div id="mainContent" class="flex h-screen w-full overflow-hidden transition-opacity duration-700">
+
+        <div class="relative hidden md:block w-[70%] h-full overflow-hidden">
+            <img src="asset/landing_kiri.jpg" class="w-full min-h-screen object-cover">
+
+            <div class="absolute inset-0 bg-gradient-to-l from-[#062120] to-transparent"></div>
+
+            <div class="absolute inset-0 flex flex-col items-end justify-end p-12 space-y-3 text-right">
+
+                <div class="text-white animate-bounce">
+                    <p class="text-sm mb-1">Scroll Kanan →</p>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+
+                <p class="text-2xl md:text-3xl font-playfair text-white">The Wedding Of Mike & Ell</p>
+        </div>
+
+        <!-- ========== AUDIO ========== -->
+        <audio id="bgMusic" loop muted>
+            <source src="asset/music/A Thousand Years.mp3" type="audio/mp3">
+        </audio>
+
+        <div class="fixed bottom-5 left-5 z-50">
+            <button id="disc" class="relative w-14 h-14 rounded-full overflow-hidden shadow-xl transition hover:scale-105 active:scale-95">
+                <img id="discImage" src="asset/musik.png" alt="Music Disc" class="w-full h-full object-cover">
+                <i id="discIcon" class="fas fa-play absolute inset-0 flex items-center justify-center text-white text-lg bg-black/40 backdrop-blur-sm"></i>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- ========================== SCROLL BAR =================================== -->
+    <!-- ========== IMG DAN ARTO QS AR RUM ========== -->
+    <div class="w-full md:w-[35%] md:overflow-y-auto overflow-y-auto custom-scrollbar bg-pattern h-full" id="rightScroll">
+        <div class="w-full h-screen bg-[#062120] flex flex-col items-center justify-center px-6">
+            <h1 class="font-island text-white text-4xl mb-0">Mike & Ell</h1>
+            <div class="w-64 h-64 overflow-hidden rounded-sm shadow-lg">
+                <img src="asset/landing_card.jpg" class="w-full h-full object-cover">
+            </div>
+            <div class="text-center text-white mt-6 max-w-xs">
+                <p class="text-sm mb-3">Allah's blessings message يَتَفَكَّرُونَ</p>
+                <p class="text-sm leading-relaxed">
+                Meaning: "And among the signs of His power is that He created for you wives of your own kind,
+                so that you would be inclined and feel at ease with them, and He made among you a feeling
+                of love and affection. Indeed, in that there are truly signs for a person who thinks."
+                </p>
+                <p class="text-xs mt-3">(QS. Ar-Rum: 21)</p>
+            </div>
+        </div>
+
+        <!-- ========== TEXT LOVE ========== -->
+        <div class="w-full mx-auto overflow-hidden">
+            <div class="bg-[#062120] px-6 pt-4">
+                <p class="font-island text-[32px] leading-none text-white">
+                Celebriting Our
+                </p>
+                <h1 class="font-playfair text-center text-9xl leading-none text-white mb-[25px]">
+                    LO
+                </h1>
+            </div>
+            <div class="bg-white px-6 pt-0 w-full">
+                <h1 class="font-playfair text-center text-9xl leading-none text-[#062120] -mt-[10px] -mb-[10px]">
+                    VE
+                </h1>
+                <div class="flex justify-end">
+                    <p class="font-island text-[32px] leading-none text-[#062120] pt-5">
+                        With You
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== ELEVEN JANE ========== -->
+        <section class="bg-white pt-16">
+            <div class="relative flex">
+                <p class="absolute right-24 top-14 font-island text-[36px] mb-2">The Bride</p>
+                <img src="asset/ell_card 1.png" alt="Bride" class="w-2/3 h-[180px] sm:h-[180px] object-cover">
+            </div>
+            <div class="px-6 py-2 text-[#062120]">
+                <h2 class="font-playfair text-2xl font-semibold uppercase tracking-wide">
+                    Eleven Jane Hopper
+                </h2>
+                <p class="text-sm mt-3 leading-relaxed">
+                    <span class="font-bold">Youngest daughter Of</span><br>
+                    Dad Dr. Martin Brenner <br>
+                    Mom Dr. Joyce Byers</p>
+            </div>
+        </section>
+
+        <!-- ========== MICHAEL WHEELER ========== -->
+        <section class="bg-white py-14">
+            <div class="relative flex justify-end">
+                <p class="absolute left-24 top-14 z-10 font-island text-[36px] text-[#062120]">
+                    The Groom
+                </p>
+                <img src="asset/mike_card 1.png" alt="Groom" class="w-2/3 h-[180px] object-cover object-right">
+            </div>
+            <div class="px-6 py-2 text-[#062120] text-right">
+                <h2 class="font-playfair text-2xl font-semibold uppercase tracking-wide">
+                    Michael Wheeler
+                </h2>
+                <p class="text-sm mt-3 leading-relaxed">
+                    <span class="font-bold">Second Son Of</span><br>
+                    Dad Ted Wheeler <br>
+                    Mom Karen Wheeler
+                </p>
+            </div>
+        </section>
+
+        <!-- ========== KATA KATA ========== -->
+        <section class="relative w-full min-h-screen overflow-hidden">
+            <div class="absolute inset-0 bg-[url('asset/bg_mileven.jpg')] bg-cover bg-center"></div>
+            <div class="absolute inset-0 bg-[#062120]/80"></div>
+            <div class="relative z-10 max-w-6xl mx-auto px-6 py-20 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="text-[#E6D6B8]">
+                    <p class="font-island text-4xl sm:text-3xl text-yellow-800 mb-4">
+                        In a world
+                    </p>
+                    <p class="font-playfair text-md sm:text-base leading-relaxed italic max-w-md">
+                        that once tried to tear us apart,<br>
+                        we found each other and chose to stay.<br>
+                        You are my home, my courage, my forever.<br>
+                        Today, I choose you —<br>
+                        not just in love, but in life.
+                    </p>
+                </div>
+                <div class="flex justify-center lg:justify-end">
+                    <div class="w-64 sm:w-72 md:w-80 h-[380px] sm:h-[420px] md:h-[460px] rounded-t-full overflow-hidden border-2 border-yellow-800">
+                        <img src="asset/kapsull.jpg" alt="Couple" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+            <img src="asset/bunga-removebg-preview.png" alt="Ornament" class="absolute bottom-0 left-0 w-36 sm:w-28 z-10 opacity-90">
+        </section>
+
+        <!-- ========== PERJALANAN ========== -->
+        <section class="relative bg-[#062120] min-h-[200vh] py-32">
+            <div class="relative max-w-5xl mx-auto">
+                <div class="absolute left-1/2 top-0 w-[2px] h-[1850px] bg-white/30"></div>
+
+                <!-- ITEM 2023 -->
+                <div class="timeline-item relative flex justify-between items-start mb-40">
+                    <div class="w-5/12 text-right text-white">
+                        <h3 class="text-[#C8A45D] font-semibold mb-2">2023</h3>
+                        <p class="text-sm leading-relaxed">
+                        Kami<br>
+                        menjalankan<br>
+                        kisah cinta<br> 
+                        dengan,<br> 
+                        menghabis<br> 
+                        kan waktu<br> 
+                        berjam-jam<br>
+                        berbicara,<br>
+                        berbagi<br> 
+                        cerita, dan<br> 
+                        tertawa<br> 
+                        bersama.<br> 
+                        Cinta kami<br> 
+                        tumbuh<br> 
+                        dengan<br> 
+                        cepat, dan<br> 
+                        menjadi<br> 
+                        sepasang<br> 
+                        kekasih yang<br> 
+                        tak terpisahkan.
+                        </p>
+                    </div>
+                    <div class="relative z-10">
+                        <div class="love-icon"></div>
+                    </div>
+                    <div class="w-5/12"></div>
+                </div>
+
+                <!-- ITEM 2024 -->
+                <div class="timeline-item relative flex justify-between items-start mb-40">
+                    <div class="w-5/12"></div>
+                    <div class="relative z-10">
+                        <div class="love-icon"></div>
+                    </div>
+                    <div class="w-5/12 text-left text-white">
+                        <h3 class="text-[#C8A45D] font-semibold mb-2">2024</h3>
+                        <p class="text-sm leading-relaxed">
+                        Selama<br>
+                        beberapa <br>
+                        tahun <br> 
+                        pacaran, kami <br> 
+                        menghadapi <br> 
+                        berbagai <br> 
+                        cobaan <br> 
+                        bersama, <br> 
+                        belajar satu <br> 
+                        sama lain, <br> 
+                        mengatasi <br> 
+                        perbedaan, <br> 
+                        dan tumbuh <br> 
+                        bersama <br> 
+                        dalam cinta <br> 
+                        yang <br> 
+                        mendalam. <br> 
+                        Setiap <br> 
+                        moment <br> 
+                        bersama <br> 
+                        menjadi <br> 
+                        berharga.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ITEM 2025 -->
+                <div class="timeline-item relative flex justify-between items-start mb-40">
+                    <div class="w-5/12 text-right text-white">
+                        <h3 class="text-[#C8A45D] font-semibold mb-2">2025</h3>
+                        <p class="text-sm leading-relaxed">
+                        Dihari yang<br> 
+                        indah, Dia<br> 
+                        memutuskan<br> 
+                        untuk<br> 
+                        melamarku di<br>
+                        taman yang<br> 
+                        sering kami<br> 
+                        kunjungi.<br>
+                        Dengan mata<br>
+                        berbinar,<br> 
+                        Aku menjawab,<br> 
+                        “Tentu saja,<br> 
+                        Aku mau!”<br>
+                        </p>
+                    </div>
+                    <div class="relative z-10">
+                        <div class="love-icon"></div>
+                    </div>
+                    <div class="w-5/12"></div>
+                </div>
+
+                <!-- ITEM 2026 -->
+                <div class="timeline-item relative flex justify-between items-start">
+                    <div class="w-5/12"></div>
+                    <div class="relative z-10">
+                        <div class="love-icon"></div>
+                    </div>
+                    <div class="w-5/12 text-left text-white">
+                        <h3 class="text-[#C8A45D] font-semibold mb-2">2026</h3>
+                        <p class="text-sm leading-relaxed">
+                        Dan akhirnya <br> 
+                        waktu yang <br> 
+                        sudah kami <br> 
+                        tunggu-tunggu <br> 
+                        segera tiba. <br> 
+                        Sampai bertemu <br> 
+                        dihari bahagia <br> 
+                        kami.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== AKAD DAN RESEPSI ========== -->
+        <section class="relative min-h-screen overflow-hidden">
+            <div class="absolute inset-0 bg-[url('asset/bg2_mileven.jpg')] bg-cover bg-center"></div>
+            <div class="absolute inset-0 bg-[#062120]/80"></div>
+            <div class="relative z-10 max-w-md py-6 text-center mx-auto text-[#E6D6B8]">
+                <p class="text-xs tracking-widest text-[#C8A45D] mb-2">
+                    Sunday, 30 March 2026
+                </p>
+                <h2 class="font-playfair text-xl text-[#C8A45D] italic mb-1">
+                    Akad Nikah
+                </h2>
+                <p class="text-sm mb-4">
+                    09.00 WIB sd Selesai
+                </p>
+                <h2 class="font-playfair text-xl text-[#C8A45D] italic mb-1">
+                    Resepsi Pernikahan
+                </h2>
+                <p class="text-sm mb-8">
+                    10.00 WIB sd Selesai
+                </p>
+                <div class="relative mx-auto rounded overflow-hidden mb-1">
+                    <img src="asset/Group 4.png" class="object-cover">
+                </div>
+                <div class=""></div>
+                <h3 class="font-playfair text-lg text-[#C8A45D] mb-1 mt-3">
+                    Hotel Grand Orchard
+                </h3>
+                <p class="text-xs leading-relaxed mb-6">
+                    Gunung Sahari – Kemayoran<br>
+                    Jakarta Pusat
+                </p>
+                <a href="https://www.google.com/maps/place/Grand+Orchardz+Hotel+Kemayoran,+Jakarta/@-6.1479103,106.8363337,1704m/data=!3m1!1e3!4m9!3m8!1s0x2e69f5ec559f3443:0x5d81337ebed43ada!5m2!4m1!1i2!8m2!3d-6.1479156!4d106.838914!16s%2Fg%2F11g1llhqgh?entry=ttu&g_ep=EgoyMDI2MDEwNy4wIKXMDSoASAFQAw%3D%3D"
+                class="inline-flex items-center gap-2 text-xs border border-[#C8A45D]
+                        px-4 py-2 rounded-full hover:bg-[#C8A45D]
+                        hover:text-[#062120] transition">
+                    <span>View Location</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- ========== COUNTDOWN ========== -->
+        <section class="bg-white py-12">
+            <div class="max-w-md mx-auto text-center">
+                <p class="text-md font-bold tracking-widest font-playfair text-[#C8A45D] mb-6">
+                SAVE THE DATE
+                </p>
+                <div class="relative grid grid-cols-2 gap-1 bg-white">
+                    <div class="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
+                        <img src="asset/bunga_melati.png" class="w-40" alt="Flower">
+                    </div>
+                    <div class="bg-[#062120] py-8">
+                        <div id="days" class="text-5xl font-playfair text-[#C8A45D]">00</div>
+                        <p class="text-xs tracking-widest text-[#C8A45D] mt-2">DAYS</p>
+                    </div>
+                    <div class="bg-[#062120] py-8">
+                        <div id="hours" class="text-5xl font-playfair text-[#C8A45D]">00</div>
+                        <p class="text-xs tracking-widest text-[#C8A45D] mt-2">HOURS</p>
+                    </div>
+                    <div class="bg-[#062120] py-8">
+                        <div id="minutes" class="text-5xl font-playfair text-[#C8A45D]">00</div>
+                        <p class="text-xs tracking-widest text-[#C8A45D] mt-2">MINUTES</p>
+                    </div>
+                    <div class="bg-[#062120] py-8">
+                        <div id="seconds" class="text-5xl font-playfair text-[#C8A45D]">00</div>
+                        <p class="text-xs tracking-widest text-[#C8A45D] mt-2">SECONDS</p>
+                    </div>
+                </div>
+                <p class="text-md font-playfair tracking-widest text-[#C8A45D] mt-6">
+                Sunday, 13 Juny 2026
+                </p>
+            </div>
+        </section>
+
+        <!-- ========== RSVP DAN TAMU ========= -->
+        <div class="relative p-9 overflow-hidden">
+            <div class="absolute inset-0 bg-[url('asset/mileven_rsvp.jpg')] bg-repeat"></div>
+            <div class="absolute inset-0 bg-white opacity-50"></div>
+            <div class="relative z-10 max-w-xl mx-auto">
+                <h3 class="text-center text-[30px] font-semibold bg-gradient-to-t from-[#062120] to-[#062120] bg-clip-text text-transparent font-playfair">
+                    RSVP
+                </h3>
+                <p class="text-[£062120] text-center text-sm mt-2 font-playfair">
+                    Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila
+                    Bapak/Ibu/Saudara/i berkenan hadir memberikan doa restu.
+                </p>
+                <!-- ========== RSVP ========== -->
+                <div id="rsvpForm" class="transition-all duration-500 mt-6">
+                    <div class="text-[#062120]">
+                        <p>Kehadiran</p>
+                        <div class="flex justify-center gap-4 mt-2 text-[14px]">
+                            <button id="btnHadir"
+                                class="border border-[#062120] text-[#062120] focus:bg-[#062120] focus:text-white rounded py-2 px-4">
+                                Saya akan hadir
+                            </button>
+                            <button id="btnTidak"
+                                class="border border-[#062120] text-[#062120] focus:bg-[#062120] focus:text-white rounded py-2 px-4">
+                                Maaf tidak bisa
+                            </button>
+                        </div>
+                    </div>
+                    <div id="jumlahTamu"
+                        class="mt-4 text-[#062120] hidden opacity-0 translate-y-4 transition-all duration-500">
+                        <p>Jumlah Tamu</p>
+                        <input type="number"
+                            class="w-full bg-transparent border border-[#062120] mt-2 px-2 py-1 focus:outline-none focus:ring-1"
+                            min="1" value="1">
+                    </div>
+                    <div class="flex justify-center mt-6">
+                        <button id="btnKirim"
+                            class=" bg-[#062120] text-white px-6 py-2 hover:bg-white hover:text-[#062120] transition">
+                            Kirim
+                        </button>
+                    </div>
+                </div>
+                <div id="thankYou"
+                    class="hidden opacity-0 scale-95 transition-all duration-500 text-center text-[#062120] border border-[#062120] py-8 mt-6 font-playfair">
+                    <p class="text-xl">Terima kasih</p>
+                    <p class="mt-1">Calon Nganten</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== AMPLOP ONLINE ========== -->
+        <section class="relative w-full py-20 px-6 overflow-hidden bg-[#062120]">
+            <div class="absolute top-0 left-0 w-full h-24 bg-gradient-to-b from-white/20 to-transparent"></div>
+            <div class="absolute inset-0 bg-[url('asset/KAROTAK.svg')] bg-repeat opacity-15"></div>
+            <div class="relative z-10 max-w-xl mx-auto text-center text-white">
+                <h2 class="text-3xl md:text-4xl font-playfair">
+                    Amplop <span class="font-island text-5xl">Digital</span>
+                </h2>
+                <p class="text-sm md:text-base mt-5 leading-relaxed text-white/90">
+                    Bagi keluarga dan sahabat yang ingin mengirimkan hadiah,
+                    silakan mengirimkannya melalui tautan berikut:
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4 mt-8">
+                    <button
+                        onclick="openGift()"
+                        class="px-6 py-2 rounded-full bg-[#9A6A2F] text-white text-sm hover:bg-[#b27a35] transition">
+                        Kirim Hadiah
+                    </button>
+                    <button
+                        onclick="openBank()"
+                        class="px-6 py-2 rounded-full bg-[#9A6A2F] text-white text-sm hover:bg-[#b27a35] transition">
+                        Transfer Bank
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== POPUP TRANSFER BANK ========== -->
+        <div id="popupBank" class="fixed inset-0 bg-black/50 backdrop-blur-md flex items-center justify-center hidden z-50">
+            <div class="bg-[#062120] p-8 rounded-xl w-[90%] md:w-[70%] shadow-xl relative">
+                <button onclick="closeBank()"
+                    class="absolute top-4 right-4 text-gray-700 text-xl">✖</button>
+                <h2 class="text-center text-[#C8A45D] text-xl font-semibold mb-8">
+                    Nomor Rekening
+                </h2>
+                <div class="flex flex-col items-center gap-6">
+                    <!-- CARD BCA -->
+                    <div class="bg-gray-100 p-6 rounded-xl w-full max-w-md flex justify-between items-center">
+                        <div>
+                            <p class="font-semibold">Nama Mempelai</p>
+                            <p class="text-gray-600">XXXXXXXXXXX</p>
+                            <button onclick="copy('085954972493')"
+                                class="bg-gray-800 text-white text-sm px-3 py-1 mt-3 rounded">
+                                📋 Copy Number
+                            </button>
+                        </div>
+                        <img class="w-20" src="asset/bca.png">
+                    </div>
+                    <!-- CARD DANA -->
+                    <div class="bg-gray-100 p-6 rounded-xl w-full max-w-md flex justify-between items-center">
+                        <div>
+                            <p class="font-semibold">Nama Mempelai</p>
+                            <p class="text-gray-600">XXXXXXXXXXX</p>
+                            <button onclick="copy('085954972493')"
+                                class="bg-gray-800 text-white text-sm px-3 py-1 mt-3 rounded">
+                                📋 Copy Number
+                            </button>
+                        </div>
+                        <img class="w-20" src="asset/dana.webp">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== POPUP GIFT ========== -->
+        <div id="popupGift" class="fixed inset-0 bg-black/50 backdrop-blur-md flex items-center justify-center hidden z-50">
+            <div class="bg-[#062120] p-8 rounded-xl w-[90%] md:w-[70%] shadow-xl relative text-center">
+                <button onclick="closeGift()" class="absolute top-4 right-4 text-white text-xl">✖</button>
+                <h2 class="text-xl text-[#C8A45D] font-semibold mb-8">
+                    Alamat Penerima
+                </h2>
+                <div class="bg-gray-100 p-8 rounded-xl mx-auto w-full md:w-[80%]">
+                    <p class="font-semibold">Nama Lengkap</p>
+                    <p>085123456789</p>
+                    <p class="mt-3 leading-relaxed">
+                        Jl. Losantos - Desa Melbuern<br>
+                        Kutu Tegal, Sinduadi,<br>
+                        Daerah Istimewa London 55284
+                    </p>
+                    <button onclick="copy('Jl. Magelang – Yogyakarta KM.6,5...')"
+                            class="bg-gray-800 text-white text-sm px-4 py-1 mt-4 rounded">
+                        📋 Copy Address
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== YT DAN GRID SECTION ========== -->
+        <div class="relative w-full overflow-hidden">
+            <div class="absolute inset-0 bg-[url('asset/mieleven_bg_galeri.jpg')] bg-cover bg-center"></div>
+            <div class="absolute inset-0 bg-[#062120]/60"></div>
+            <div class="relative z-10 flex justify-center">
+                <div class="p-4 rounded-lg w-full max-w-md mt-10 flex flex-col items-center">
+                    <!-- VIDEO -->
+                    <div class="relative w-full aspect-video max-w-4xl mx-auto mb-2">
+                        <iframe
+                            class="w-full h-full rounded-xl"
+                            src="https://www.youtube.com/embed/AfQ13jsLDms"
+                            title="YouTube video player"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <!-- GRID PHOTO -->
+                    <div class="grid grid-cols-2 gap-1 w-full">
+                        <img src="asset/grid1.jpg" class="object-cover h-56 w-full rounded">
+                        <img src="asset/grid2.jpg" class="object-cover h-56 w-full rounded">
+                        <img src="asset/grid3.jpg" class="object-cover h-56 w-full rounded">
+                        <img src="asset/grid4.jpg" class="object-cover h-56 w-full rounded">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ========== WISHEH ========== -->
+        <section class="w-full py-20 bg-[#062120] flex justify-center px-4">+
+            <div class="w-full max-w-2xl bg-[#0B3A36] rounded-3xl p-6 md:p-8 text-white">
+                <h2 class="font-playfair text-center text-[#C28A3D] text-xl md:text-2xl font-semibold tracking-widest mb-6">
+                    WISHES
+                </h2>
+                <div id="wishList" class="space-y-4">
+                    <!-- ITEM -->
+                    <div class="bg-[#062120] rounded-xl p-4">
+                        <p class="font-semibold text-sm mb-1">Dustin</p>
+                        <p class="text-xs text-white/80 leading-relaxed">
+                            Doa aja ya, semoga dua insan yang disatukan ini diberikan
+                            kebahagiaan, kesabaran, dan cinta yang terus bertumbuh.
+                        </p>
+                    </div>
+                    <div class="bg-[#062120] rounded-xl p-4">
+                        <p class="font-semibold text-sm mb-1">Lucas</p>
+                        <p class="text-xs text-white/80 leading-relaxed">
+                            Semoga pernikahan ini jadi awal yang indah untuk perjalanan
+                            hidup kalian berdua, penuh tawa dan keberkahan.
+                        </p>
+                    </div>
+                    <div class="bg-[#062120] rounded-xl p-4">
+                        <p class="font-semibold text-sm mb-1">Will</p>
+                        <p class="text-xs text-white/80 leading-relaxed">
+                            Selamat menempuh hidup baru, semoga cinta kalian selalu
+                            tumbuh dan saling menguatkan.
+                        </p>
+                    </div>
+                    <div class="bg-[#062120] rounded-xl p-4">
+                        <p class="font-semibold text-sm mb-1">Nancy</p>
+                        <p class="text-xs text-white/80 leading-relaxed">
+                            Bahagia selalu untuk kalian berdua, semoga rumah tangga
+                            yang dibangun penuh kasih dan kedamaian.
+                        </p>
+                    </div>
+                    <!-- EXTRA (HIDDEN) -->
+                    <div id="moreWishes" class="space-y-4 max-h-0 overflow-hidden opacity-0 transition-all duration-500">
+                        <div class="bg-[#062120] rounded-xl p-4">
+                            <p class="font-semibold text-sm mb-1">Steve</p>
+                            <p class="text-xs text-white/80 leading-relaxed">
+                                Semoga selalu diberi kekuatan dan kebijaksanaan dalam menjalani kehidupan bersama.
+                            </p>
+                        </div>
+                        <div class="bg-[#062120] rounded-xl p-4">
+                            <p class="font-semibold text-sm mb-1">Robin</p>
+                            <p class="text-xs text-white/80 leading-relaxed">
+                                Pernikahan bukan tentang sempurna, tapi tentang saling melengkapi. Selamat ya!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-center mt-8">
+                    <button id="btnMore"
+                        class="bg-[#C28A3D] text-black text-sm px-6 py-2 rounded-full hover:bg-[#d79b48] transition">
+                        Lihat Lebih Banyak
+                    </button>
+                </div>
+                <div class="mt-3"></div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        // ========== FONT ==========
+        tailwind.config = {
+            theme: {
+            extend: {
+                fontFamily: {
+                    playfair: ['"Playfair Display"', 'serif'],
+                    poppins: ['Poppins', 'sans-serif'],
+                    island: ['"Island Moments"', 'cursive'],
+                    script: ['"Great Vibes', 'cursive'],
+                    family: ['"PLayfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script>
+        // ========== HERO OPENING & TEXT MUNCUL ==========
+        document.addEventListener("DOMContentLoaded", () => {
+
+        const topText = document.getElementById("landingText");
+        const bottomText = document.getElementById("landingTextBottom");
+
+        setTimeout(() => {
+            topText.classList.remove("opacity-0", "scale-75");
+            topText.classList.add("opacity-100", "scale-100");
+        }, 200);
+
+        setTimeout(() => {
+            bottomText.classList.remove("opacity-0", "scale-75");
+            bottomText.classList.add("opacity-100", "scale-100");
+        }, 500);
+
+        });
+
+        // ========== KLIK BUTTON DAN ANIMASI TIRAI ==========
+        document.getElementById("openInvitation").addEventListener("click", () => {
+        const opening = document.getElementById("openingScreen");
+        const mainLayout = document.getElementById("mainLayout");
+
+        document.body.classList.add("overflow-hidden");
+
+        opening.classList.add("-translate-y-full");
+
+        setTimeout(() => {
+            mainLayout.classList.remove("hidden");
+            document.body.classList.remove("overflow-hidden");
+            }, 700);
+
+        setTimeout(() => {
+            opening.classList.add("pointer-events-none");
+            }, 1000);
+        });
+
+        // ========== MUSIC ==========
+        const openBtn = document.getElementById("openInvitation");
+        const music = document.getElementById("bgMusic");
+        const disc = document.getElementById("disc");
+        const icon = document.getElementById("discIcon");
+
+        let isPlaying = false;
+
+        // AUTOPLAY
+        openBtn.addEventListener("click", () => {
+            music.muted = false;
+            music.play().then(() => {
+                isPlaying = true;
+                disc.classList.add("animate-[spin_4s_linear_infinite]");
+                icon.classList.replace("fa-play", "fa-pause");
+            });
+        }, { once: true });
+
+        // TOGGLE MANUAL
+        disc.addEventListener("click", () => {
+            if (isPlaying) {
+                music.pause();
+                disc.classList.remove("animate-[spin_4s_linear_infinite]");
+                icon.classList.replace("fa-pause", "fa-play");
+            } else {
+                music.play();
+                disc.classList.add("animate-[spin_4s_linear_infinite]");
+                icon.classList.replace("fa-play", "fa-pause");
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // ========== ANIMASI LOVE ==========
+        const section = document.querySelector('section');
+        const progressLine = document.getElementById('progressLine');
+        const items = document.querySelectorAll('.timeline-item');
+        const loves = document.querySelectorAll('.love-icon');
+
+        window.addEventListener('scroll', () => {
+            const sectionRect = section.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+
+            // SCROLL POSISI DALAM SECTION
+            const scrollProgress = Math.min(
+            Math.max(windowHeight - sectionRect.top, 0),
+            section.offsetHeight
+            );
+
+            // SET TINGGI GARIS
+            progressLine.style.height = scrollProgress + 'px';
+
+            // AKTIFKAN LOVE
+            items.forEach((item, index) => {
+            const itemTop = item.offsetTop;
+
+            if (scrollProgress >= itemTop) {
+                loves[index].classList.add('love-active');
+            } else {
+                loves[index].classList.remove('love-active');
+            }
+            });
+        });
+
+        // ========== COUNTDOWN ==========
+        document.addEventListener("DOMContentLoaded", () => {
+
+        const targetDate = new Date("Juny 13, 2026 09:00:00").getTime();
+
+        setInterval(() => {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance < 0) return;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((distance / (1000 * 60)) % 60);
+            const seconds = Math.floor((distance / 1000) % 60);
+
+            document.getElementById("days").innerText = String(days).padStart(2, "0");
+            document.getElementById("hours").innerText = String(hours).padStart(2, "0");
+            document.getElementById("minutes").innerText = String(minutes).padStart(2, "0");
+            document.getElementById("seconds").innerText = String(seconds).padStart(2, "0");
+
+        }, 1000);
+
+        });
+
+        // ========== RSVP & TAMU ==========
+        const btnHadir = document.getElementById("btnHadir");
+        const btnTidak = document.getElementById("btnTidak");
+        const jumlahTamu = document.getElementById("jumlahTamu");
+        const btnKirim = document.getElementById("btnKirim");
+
+        const rsvpForm = document.getElementById("rsvpForm");
+        const thankYou = document.getElementById("thankYou");
+
+        // HADIR
+        btnHadir.addEventListener("click", () => {
+            jumlahTamu.classList.remove("hidden");
+            setTimeout(() => {
+                jumlahTamu.classList.remove("opacity-0", "translate-y-4");
+            }, 10);
+        });
+
+        // TIDAK HADIR
+        btnTidak.addEventListener("click", () => {
+            jumlahTamu.classList.add("opacity-0", "translate-y-4");
+            setTimeout(() => {
+                jumlahTamu.classList.add("hidden");
+            }, 300);
+        });
+
+        // KIRIM
+        btnKirim.addEventListener("click", () => {
+            rsvpForm.classList.add("opacity-0", "scale-95");
+
+            setTimeout(() => {
+                rsvpForm.classList.add("hidden");
+                thankYou.classList.remove("hidden");
+
+                setTimeout(() => {
+                    thankYou.classList.remove("opacity-0", "scale-95");
+                }, 10);
+
+            }, 400);
+        });
+
+        // ========== POP UP BANK N GIFT ==========
+        function openBank() {
+            document.getElementById('popupBank').classList.remove('hidden');
+        }
+        function closeBank() {
+            document.getElementById('popupBank').classList.add('hidden');
+        }
+
+        function openGift() {
+            document.getElementById('popupGift').classList.remove('hidden');
+        }
+        function closeGift() {
+            document.getElementById('popupGift').classList.add('hidden');
+        }
+
+        function copy(text) {
+            navigator.clipboard.writeText(text);
+        }
+
+        function copy(text) {
+            navigator.clipboard.writeText(text);
+            alert('Berhasil disalin!');
+        }
+
+        // ========== WISHES =========
+        const btnMore = document.getElementById('btnMore');
+        const moreWishes = document.getElementById('moreWishes');
+
+        let isOpen = false;
+
+        btnMore.addEventListener('click', () => {
+            isOpen = !isOpen;
+
+            if (isOpen) {
+                moreWishes.classList.remove('max-h-0', 'opacity-0');
+                moreWishes.classList.add('max-h-[1000px]', 'opacity-100');
+                btnMore.textContent = 'Tutup';
+            } else {
+                moreWishes.classList.add('max-h-0', 'opacity-0');
+                moreWishes.classList.remove('max-h-[1000px]', 'opacity-100');
+                btnMore.textContent = 'Lihat Lebih Banyak';
+            }
+        });
+
+    </script>
+</body>
+</html>
